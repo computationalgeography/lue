@@ -783,7 +783,8 @@ namespace lue {
         std::string const&, lue::Hyperslab<2> const&, lue::Shape<lue::Count, 2> const&);
 
     template LUE_FRAMEWORK_IO_EXPORT hpx::future<void> lue::to_gdal<{{ Element }}>(
-        lue::PartitionedArray<{{ Element }}, 2> const&, std::string const&, std::string const&);
+        lue::PartitionedArray<{{ Element }}, 2> const&, std::string const&, std::string const&,
+        std::map<std::string, std::string> const&);
 
     template LUE_FRAMEWORK_IO_EXPORT hpx::future<void> lue::to_gdal<{{ Element }}>(
         lue::PartitionedRaster<{{ Element }}> const&, std::string const&);

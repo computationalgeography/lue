@@ -1,10 +1,12 @@
 #pragma once
 #include "lue/framework/algorithm/lookup_table.hpp"
-#include "lue/framework/api/cxx/variant_wrapper.hpp"
+#include "lue/variant_wrapper.hpp"
 #include <cstdint>
 
 
 namespace lue::api {
+
+    // clang-format off
 
     /*!
         @brief      Class for representing lookup tables used in reclassify operations, for example
@@ -26,5 +28,7 @@ namespace lue::api {
 
             using VariantWrapper::VariantWrapper;
     };
+
+    // clang-format on
 
 }  // namespace lue::api
