@@ -67,7 +67,7 @@ jobs:
       lue_consume_source_directory: lue_consume_source
       lue_consume_build_directory: lue_consume_build
       # conda-build provides the conda-develop command
-      conda_packages: "conda-build cxxopts docopt jinja2 hdf5 hpx libboost-devel libboost-headers libgdal libhwloc matplotlib ninja nlohmann_json numpy proj pybind11 ruamel.yaml"
+      conda_packages: "conda-build cxxopts docopt-ng jinja2 hdf5 hpx libboost-devel libboost-headers libgdal libhwloc matplotlib ninja nlohmann_json numpy proj pybind11 ruamel.yaml"
 
     steps:
       - uses: actions/checkout@v7
@@ -124,9 +124,9 @@ jobs:
             -D LUE_FRAMEWORK_COUNT_ELEMENT=std::int32_t \
             -D LUE_FRAMEWORK_INDEX_ELEMENT=std::int32_t \
             -D LUE_FRAMEWORK_ID_ELEMENT=std::int32_t \
-            -D LUE_BUILD_VIEW=FALSE \
-            -D Hwloc_ROOT=$CONDA_PREFIX/Library \
-            -D Hwloc_LIBRARY=$CONDA_PREFIX/Library/lib/hwloc.lib
+            -D LUE_BUILD_VIEW=FALSE # \
+            # -D Hwloc_ROOT=$CONDA_PREFIX/Library \
+            # -D Hwloc_LIBRARY=$CONDA_PREFIX/Library/lib/hwloc.lib
 
       - name: build
         run: |
