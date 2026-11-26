@@ -44,13 +44,12 @@ namespace lue {
                 _nr_elements{0},
                 _buffer_size{0},
                 _elements{nullptr},
-                _span{}
+                _span{_elements.get(), _shape}
 
             {
                 // The shape is filled with indeterminate values! Explicitly set things up for the default
                 // constructed instance.
                 _shape.fill(0);
-                _span = Span{_elements.get(), _shape};
 
                 assert_invariants();
             }
@@ -149,6 +148,7 @@ namespace lue {
             {
                 other.clear();
                 other.assert_invariants();
+                lue_hpx_assert(other.empty());
                 assert_invariants();
             }
 
@@ -317,9 +317,9 @@ namespace lue {
                 {
                     _shape = shape;
 
-                    if (_nr_elements != lue::nr_elements(shape))
+                    if (_nr_elements != lue::nr_elements(_shape))
                     {
-                        _nr_elements = lue::nr_elements(shape);
+                        _nr_elements = lue::nr_elements(_shape);
 
                         if (_buffer_size < _nr_elements)
                         {
@@ -332,7 +332,6 @@ namespace lue {
                             }
                             else
                             {
-
                                 _elements = std::make_unique<Element[]>(_buffer_size);
                             }
                         }

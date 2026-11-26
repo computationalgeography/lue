@@ -59,13 +59,13 @@ namespace lue {
 
             ArrayPartitionData(ArrayPartitionData const&) = default;
 
-            ArrayPartitionData(ArrayPartitionData&& other);
+            ArrayPartitionData(ArrayPartitionData&& other) noexcept;
 
             ~ArrayPartitionData() = default;
 
-            ArrayPartitionData& operator=(ArrayPartitionData const&) = default;
+            auto operator=(ArrayPartitionData const&) -> ArrayPartitionData& = default;
 
-            ArrayPartitionData& operator=(ArrayPartitionData&& other);
+            auto operator=(ArrayPartitionData&& other) noexcept -> ArrayPartitionData&;
 
             bool operator==(ArrayPartitionData const& other) const;
 
@@ -180,14 +180,13 @@ namespace lue {
 
         _shape{},
         _elements{},
-        _span{}
+        _span{_elements.data(), _shape}
 
     {
         // Shape is filled with indeterminate values! This may or may not
         // matter, depending on what happens next with this instance. To be sure,
         // explicitly set the shape to empty.
         _shape.fill(0);
-        _span = Span{_elements.data(), _shape};
 
         assert_invariants();
     }
@@ -269,7 +268,7 @@ namespace lue {
         @brief      Move-construct and instance based on @a other
     */
     template<typename Element, Rank rank>
-    ArrayPartitionData<Element, rank>::ArrayPartitionData(ArrayPartitionData&& other):
+    ArrayPartitionData<Element, rank>::ArrayPartitionData(ArrayPartitionData&& other) noexcept:
 
         _shape{std::move(other._shape)},
         _elements{std::move(other._elements)},
@@ -292,8 +291,8 @@ namespace lue {
         @brief      Move assign @a other to this instance
     */
     template<typename Element, Rank rank>
-    ArrayPartitionData<Element, rank>& ArrayPartitionData<Element, rank>::operator=(
-        ArrayPartitionData&& other)
+    auto ArrayPartitionData<Element, rank>::operator=(ArrayPartitionData&& other) noexcept
+        -> ArrayPartitionData<Element, rank>&
     {
         if (this != &other)
         {
@@ -349,7 +348,7 @@ namespace lue {
     {
         // Reshaping the elements while multiple ArrayPartitionData instances
         // refer to it is dangerous because of the _span member. The other
-        // instance(s) do not have there _span member updated.
+        // instance(s) do not have their _span member updated.
         // If this fires, move the span and shape into the
         // SharedBuffer(?). Still there might be an issue with multiple threads
         // using the data at the same time, while it is reshaped...

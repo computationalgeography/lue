@@ -68,8 +68,7 @@ namespace lue {
                 SharedBuffer{}
 
             {
-                // This class requires that a _ptr always points to a, possibly
-                // empty, container
+                // This class requires that a _ptr always points to a, possibly empty, container
 
                 std::swap(other._ptr, _ptr);
                 assert_invariants();
@@ -95,7 +94,7 @@ namespace lue {
             */
             auto operator=(SharedBuffer&& other) noexcept -> SharedBuffer&
             {
-                // This class requires that a _ptr always points to a, possibly empty, collection of elements
+                // This class requires that a _ptr always points to a, possibly empty, container
 
                 std::swap(other._ptr, _ptr);
                 assert_invariants();
@@ -227,8 +226,6 @@ namespace lue {
             {
                 (*_ptr).reshape(typename Elements::Shape{size});
 
-                // (*_ptr).resize(size, boost::container::default_init_t{});
-
                 assert_invariants();
             }
 
@@ -288,9 +285,8 @@ namespace lue {
             {
                 lue_hpx_assert(!_ptr);
 
-                // Default initialization of the elements. In case of
-                // numeric values, the values are indeterminate
-                // _ptr = std::make_shared<Elements>(size, boost::container::default_init_t{});
+                // Default initialization of the elements. In case of numeric values, the values are
+                // indeterminate
                 _ptr = std::make_shared<Elements>(typename Elements::Shape{size});
 
                 assert_invariants();
@@ -299,8 +295,7 @@ namespace lue {
 
             void assert_invariants() const
             {
-                // _ptr should always be set, but the size of the vector can
-                // be zero
+                // _ptr should always be set, but the size of the vector can be zero
                 lue_hpx_assert(_ptr);
             }
 
