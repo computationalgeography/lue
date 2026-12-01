@@ -63,7 +63,7 @@ namespace lue {
 
             ArrayPartition(ArrayPartition&&) = default;
 
-            ~ArrayPartition();
+            ~ArrayPartition() = default;
 
             auto operator=(ArrayPartition const&) -> ArrayPartition& = default;
 
