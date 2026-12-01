@@ -553,6 +553,7 @@ function(lue_configure_python_test)
             ENVIRONMENT_MODIFICATION
                 LD_PRELOAD=path_list_append:$<$<AND:$<STREQUAL:${HPX_WITH_MALLOC},tcmalloc>,$<PLATFORM_ID:Linux>>:${Tcmalloc_LIBRARY}>
                 LD_PRELOAD=path_list_append:$<$<AND:$<STREQUAL:${HPX_WITH_MALLOC},jemalloc>,$<PLATFORM_ID:Linux>>:${Jemalloc_LIBRARY}>
+                LD_PRELOAD=path_list_append:$<$<PLATFORM_ID:Linux>:$<TARGET_FILE:HPXInternal::hpx_core>>
     )
 
     set_property(
@@ -611,6 +612,7 @@ function(tif_to_figure)
                 --modify PYTHONPATH=path_list_prepend:$<TARGET_FILE_DIR:lue::py>/..
                 --modify LD_PRELOAD=path_list_append:$<$<AND:$<STREQUAL:${HPX_WITH_MALLOC},tcmalloc>,$<PLATFORM_ID:Linux>>:${Tcmalloc_LIBRARY}>
                 --modify LD_PRELOAD=path_list_append:$<$<AND:$<STREQUAL:${HPX_WITH_MALLOC},jemalloc>,$<PLATFORM_ID:Linux>>:${Jemalloc_LIBRARY}>
+                --modify LD_PRELOAD=path_list_append:$<$<PLATFORM_ID:Linux>:$<TARGET_FILE:HPXInternal::hpx_core>>
                 -- ${Python_EXECUTABLE} "${CMAKE_BINARY_DIR}/${CMAKE_INSTALL_BINDIR}/$<$<BOOL:${LUE_GENERATOR_IS_MULTI_CONFIG}>:$<CONFIG>>/lue_create_example_figure.py"
                     "${source_prefix}/${basename}.tif"
                     "${destination_prefix}/${basename}"
@@ -656,6 +658,7 @@ function(example_to_figure)
                 --modify PYTHONPATH=path_list_prepend:$<TARGET_FILE_DIR:lue::py>/..
                 --modify LD_PRELOAD=path_list_append:$<$<AND:$<STREQUAL:${HPX_WITH_MALLOC},tcmalloc>,$<PLATFORM_ID:Linux>>:${Tcmalloc_LIBRARY}>
                 --modify LD_PRELOAD=path_list_append:$<$<AND:$<STREQUAL:${HPX_WITH_MALLOC},jemalloc>,$<PLATFORM_ID:Linux>>:${Jemalloc_LIBRARY}>
+                --modify LD_PRELOAD=path_list_append:$<$<PLATFORM_ID:Linux>:$<TARGET_FILE:HPXInternal::hpx_core>>
                 -- ${Python_EXECUTABLE} "${CMAKE_BINARY_DIR}/${CMAKE_INSTALL_BINDIR}/$<$<BOOL:${LUE_GENERATOR_IS_MULTI_CONFIG}>:$<CONFIG>>/lue_import_example_data.py"
                     "${CMAKE_CURRENT_SOURCE_DIR}/${basename}.txt"
                     "${CMAKE_CURRENT_BINARY_DIR}/${basename}.json"
@@ -1061,6 +1064,7 @@ function(add_operation_example_python)
                 --modify PYTHONPATH=path_list_prepend:$<TARGET_FILE_DIR:lue::py>/..
                 --modify LD_PRELOAD=path_list_append:$<$<AND:$<STREQUAL:${HPX_WITH_MALLOC},tcmalloc>,$<PLATFORM_ID:Linux>>:${Tcmalloc_LIBRARY}>
                 --modify LD_PRELOAD=path_list_append:$<$<AND:$<STREQUAL:${HPX_WITH_MALLOC},jemalloc>,$<PLATFORM_ID:Linux>>:${Jemalloc_LIBRARY}>
+                --modify LD_PRELOAD=path_list_append:$<$<PLATFORM_ID:Linux>:$<TARGET_FILE:HPXInternal::hpx_core>>
                 -- ${Python_EXECUTABLE} "${CMAKE_CURRENT_SOURCE_DIR}/${operation_name}.py"
                     ${argument_pathnames} ${result_pathnames}
         VERBATIM
