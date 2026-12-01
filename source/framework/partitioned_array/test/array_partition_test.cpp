@@ -7,7 +7,7 @@
 namespace {
 
     using Value = std::int32_t;
-    static std::size_t const rank = 2;
+    std::size_t const rank = 2;
     using PartitionClient = lue::ArrayPartition<Value, rank>;
     using Data = typename PartitionClient::Data;
     using Offset = PartitionClient::Offset;
