@@ -22,7 +22,7 @@ namespace lue {
             using Cells = PartitionedArray<Element, 2>;
 
             //! Type for representing a raster's shape, in (nr_rows, nr_cols)
-            using Shape = typename Cells::Shape;
+            using Shape = Cells::Shape;
 
             //! Type for representing coordinates
             using Coordinate = double;
@@ -193,21 +193,21 @@ namespace lue {
 
                 // static constexpr bool is_partitioned_array{true};
 
-                using Offset = typename PartitionedArray<E, 2>::Offset;
+                using Offset = PartitionedArray<E, 2>::Offset;
 
-                using Shape = typename PartitionedRaster<E>::Shape;
-
-                template<typename E_>
-                using Partition = typename PartitionedArray<E, 2>::Partition;
+                using Shape = PartitionedRaster<E>::Shape;
 
                 template<typename E_>
-                using Partitions = typename PartitionedArray<E_, 2>::Partitions;
+                using Partition = PartitionedArray<E, 2>::Partition;
+
+                template<typename E_>
+                using Partitions = PartitionedArray<E_, 2>::Partitions;
 
                 // template<typename E_>
                 // using PartitionedRaster = PartitionedRaster<E_>;
 
                 template<typename E_, Rank r>
-                using Data = typename Partition<E_>::Data;
+                using Data = ArrayPartitionData<E_, r>;
 
                 // template<typename E_>
                 // using Component = typename PartitionedRaster<E_>::Partition;
