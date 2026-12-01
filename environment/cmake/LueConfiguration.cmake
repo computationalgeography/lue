@@ -785,6 +785,7 @@ endif()
 
 
 if(LUE_PROJ_REQUIRED)
+    # https://proj.org/en/stable/development/cmake.html
     find_package(PROJ REQUIRED CONFIG)
     message(STATUS "Found PROJ version ${PROJ_VERSION} in ${PROJ_DIR}")
 endif()
