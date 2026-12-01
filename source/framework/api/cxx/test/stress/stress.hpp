@@ -124,7 +124,8 @@ namespace lue::stress {
                 //
                 // auto progressor = silent ? Progressor{} : DefaultProgressor{};
 
-                Progressor progressor{};
+                // SilentProgressor progressor{};
+                DefaultProgressor progressor{};
 
                 lue::run_deterministic(model, progressor, nr_time_steps, rate_limit);
 
