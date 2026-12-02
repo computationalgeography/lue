@@ -113,6 +113,11 @@ if(LUE_BUILD_DATA_MODEL)
 endif()
 
 
+if(LUE_BUILD_GDAL)
+    set(LUE_BUILD_PROJ TRUE)
+endif()
+
+
 if(LUE_BUILD_FRAMEWORK)
     set(LUE_TEMPLATIZE "${PROJECT_SOURCE_DIR}/environment/script/templatize.py")
 
@@ -443,7 +448,6 @@ if(LUE_BUILD_DATA_MODEL)
 
     if(LUE_DATA_MODEL_WITH_UTILITIES)
         set(LUE_CXXOPTS_REQUIRED TRUE)
-        set(LUE_GDAL_REQUIRED TRUE)
         set(LUE_NLOHMANN_JSON_REQUIRED TRUE)
     endif()
 
@@ -456,7 +460,6 @@ endif()
 
 if(LUE_BUILD_FRAMEWORK)
     set(LUE_BOOST_REQUIRED TRUE)
-    set(LUE_GDAL_REQUIRED TRUE)
     set(LUE_HPX_REQUIRED TRUE)
     set(LUE_MDSPAN_REQUIRED TRUE)
     set(LUE_PYTHON_REQUIRED TRUE)  # templatize.py
@@ -464,6 +467,16 @@ if(LUE_BUILD_FRAMEWORK)
     if(LUE_FRAMEWORK_WITH_PYTHON_API)
         set(LUE_PYBIND11_REQUIRED TRUE)
     endif()
+endif()
+
+
+if(LUE_BUILD_GDAL)
+    set(LUE_GDAL_REQUIRED TRUE)
+endif()
+
+
+if(LUE_BUILD_PROJ)
+    set(LUE_PROJ_REQUIRED TRUE)
 endif()
 
 
@@ -768,6 +781,13 @@ endif()
 
 if(LUE_NLOHMANN_JSON_REQUIRED)
     find_package(nlohmann_json 3.11 REQUIRED)
+endif()
+
+
+if(LUE_PROJ_REQUIRED)
+    # https://proj.org/en/stable/development/cmake.html
+    find_package(PROJ REQUIRED CONFIG)
+    message(STATUS "Found PROJ version ${PROJ_VERSION} in ${PROJ_DIR}")
 endif()
 
 
